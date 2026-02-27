@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INF221 - Bases de Données et Modélisation - Cours Complet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 280px;
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar h2 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .sidebar nav ul {
+            list-style: none;
+        }
+        .sidebar nav li {
+            margin: 8px 0;
+        }
+        .sidebar nav a {
+            display: block;
+            padding: 10px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+        .sidebar nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 30px;
+            background: rgba(255,255,255,0.95);
+        }
+        .chapter {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .chapter h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .chapter h2 {
+            color: #764ba2;
+            margin: 25px 0 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 8px;
+        }
+        .chapter h3 {
+            color: #555;
+            margin: 20px 0 10px;
+        }
+        .chapter p, .chapter li {
+            color: #444;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        .chapter ul, .chapter ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        .example-box {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .example-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .code-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .definition-box {
+            background: linear-gradient(135deg, #ff6b6b20, #feca5720);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .definition-box h4 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        table tr:hover {
+            background: #e9ecef;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #51cf6620, #00d2d320);
+            border-left: 4px solid #51cf66;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .tip-box h4 {
+            color: #51cf66;
+            margin-bottom: 10px;
+        }
+        /* QCM Styles */
+        .qcm-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .qcm-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .qcm-header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .qcm-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .qcm-info-item {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .qcm-info-item span {
+            display: block;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .qcm-info-item label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .question-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .question-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.2);
+        }
+        .question-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .options {
+            list-style: none;
+            margin-left: 0;
+        }
+        .options li {
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options li:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        .options li.selected {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-color: #667eea;
+        }
+        .options li.correct {
+            background: linear-gradient(135deg, #51cf6620, #00d2d320);
+            border-color: #51cf66;
+        }
+        .options li.wrong {
+            background: linear-gradient(135deg, #ff6b6b20, #feca5720);
+            border-color: #ff6b6b;
+        }
+        .timer-bar {
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+            margin: 15px 0;
+            transition: width 1s linear;
+        }
+        .timer-text {
+            text-align: right;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .timer-text.warning {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        .qcm-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .result-card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .result-card .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .result-card .feedback {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+        .correction-section {
+            margin-top: 30px;
+        }
+        .correction-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .explanation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .explanation strong {
+            color: #667eea;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .container {
+                flex-direction: column;
+            }
+            .qcm-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <h2>📚 INF221 - Bases de Données</h2>
+            <nav>
+                <ul>
+                    <li><a href="#chap1" class="active">Chapitre 1: Généralités</a></li>
+                    <li><a href="#chap2">Chapitre 2: Modèle E/A</a></li>
+                    <li><a href="#chap3">Chapitre 3: Modèle Relationnel</a></li>
+                    <li><a href="#chap4">Chapitre 4: Algèbre Relationnelle</a></li>
+                    <li><a href="#qcm">📝 QCM - 50 Questions</a></li>
+                    <li><a href="#exercises">✏️ Exercices Pratiques</a></li>
+                    <li><a href="#exam-tips">💡 Conseils Examen</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chapitre 1 -->
+            <div class="chapter" id="chap1">
+                <h1>Chapitre 1: Généralités sur les Bases de Données</h1>
+                
+                <h2>1. Qu'est-ce qu'une base de données ?</h2>
+                <div class="definition-box">
+                    <h4>Définition</h4>
+                    <p>Une base de données (BD) est un recueil d'informations liées à un sujet donné. Il s'agit d'une entité dans laquelle il est possible de stocker des données de façon structurée et avec le moins de redondance possible.</p>
+                </div>
+                <h3>Caractéristiques principales:</h3>
+                <ul>
+                    <li>Stockage structuré des données</li>
+                    <li>Minimisation de la redondance</li>
+                    <li>Exploitation par différents utilisateurs</li>
+                    <li>Accès simultané possible</li>
+                </ul>
+                <div class="example-box">
+                    <h4>Exemples de bases de données:</h4>
+                    <ul>
+                        <li><strong>Stocks dans un magasin:</strong> articles, prix, fournisseurs, livraisons</li>
+                        <li><strong>Réservations voyage:</strong> compagnies, horaires, prix, billets</li>
+                        <li><strong>Services de scolarité:</strong> étudiants, inscriptions, résultats</li>
+                    </ul>
+                </div>
+                <h2>2. La gestion des bases de données</h2>
+                <div class="definition-box">
+                    <h4>SGBD (Système de Gestion de Base de Données)</h4>
+                    <p>Logiciel qui permet de créer, manipuler et gérer les bases de données. Exemples: Access, Oracle, MySQL, PostgreSQL, SQL Server.</p>
+                </div>
+                <h3>Fonctionnalités d'un SGBD:</h3>
+                <ul>
+                    <li>Accès simple aux données</li>
+                    <li>Accès multiple aux informations</li>
+                    <li>Manipulation des données (insertion, suppression, modification)</li>
+                </ul>
+                <h2>2.1 Les niveaux ANSI/SPARC</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Niveau</th>
+                            <th>Description</th>
+                            <th>Fonction</th>
+                        </tr>
+                        <tr>
+                            <td>Schéma Externe (SE)</td>
+                            <td>Vues des données pour les utilisateurs</td>
+                            <td>Portions de la BD destinées à différents usagers</td>
+                        </tr>
+                        <tr>
+                            <td>Schéma Conceptuel (SC)</td>
+                            <td>Représentation logique des données</td>
+                            <td>Définition et manipulation sans détails physiques</td>
+                        </tr>
+                        <tr>
+                            <td>Schéma Interne (SI)</td>
+                            <td>Représentation physique des données</td>
+                            <td>Structure de données et stockage</td>
+                        </tr>
+                    </table>
+                </div>
+                <h2>2.2 Caractéristiques d'un SGBD</h2>
+                <ul>
+                    <li><strong>Indépendance physique:</strong> Le niveau physique peut être modifié indépendamment du niveau conceptuel</li>
+                    <li><strong>Indépendance logique:</strong> Le niveau conceptuel peut évoluer sans gêner les utilisateurs</li>
+                    <li><strong>Manipulabilité:</strong> Les requêtes ne nécessitent pas de connaissances techniques</li>
+                    <li><strong>Cohérence des données:</strong> Contraintes d'intégrité vérifiées automatiquement</li>
+                    <li><strong>Efficacité des accès:</strong> Algorithmes de recherche rapides</li>
+                    <li><strong>Non-redondance:</strong> Chaque donnée présente une seule fois</li>
+                    <li><strong>Sécurité:</strong> Droits d'accès par utilisateur</li>
+                    <li><strong>Résistance aux pannes:</strong> Récupération après incidents</li>
+                </ul>
+                <h2>2.3 Types de SGBD</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Représentation</th>
+                            <th>Structure</th>
+                        </tr>
+                        <tr>
+                            <td>Hiérarchique</td>
+                            <td>Arbre</td>
+                            <td>Pointeurs, chemin d'accès</td>
+                        </tr>
+                        <tr>
+                            <td>Réseau</td>
+                            <td>Grappe quelconque</td>
+                            <td>Pointeurs, chemins multiples</td>
+                        </tr>
+                        <tr>
+                            <td>Relationnel</td>
+                            <td>Tables (lignes/colonnes)</td>
+                            <td>Algèbre relationnelle</td>
+                        </tr>
+                        <tr>
+                            <td>Déductif</td>
+                            <td>Tables</td>
+                            <td>Langage logique</td>
+                        </tr>
+                        <tr>
+                            <td>Objet</td>
+                            <td>Objets/Classes</td>
+                            <td>Données membres, instances</td>
+                        </tr>
+                    </table>
+                </div>
+                <h2>3. Types d'utilisateurs d'une BD</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Rôle</th>
+                            <th>Responsabilités</th>
+                        </tr>
+                        <tr>
+                            <td>Administrateur</td>
+                            <td>Gestion globale</td>
+                            <td>Contrôle d'accès, performances, sauvegardes</td>
+                        </tr>
+                        <tr>
+                            <td>Programmeur</td>
+                            <td>Développement</td>
+                            <td>Applications, tables, vues, index</td>
+                        </tr>
+                        <tr>
+                            <td>Utilisateur final</td>
+                            <td>Consultation</td>
+                            <td>Accès aux données utiles via applications</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <!-- Chapitre 2 -->
+            <div class="chapter" id="chap2">
+                <h1>Chapitre 2: Modèle Entité-Association</h1>
+                
+                <h2>2.1 Introduction</h2>
+                <div class="definition-box">
+                    <h4>Modèle Entité-Association (MEA)</h4>
+                    <p>Représentation graphique qui décrit le fonctionnement d'une base de données. Présente les objets principaux, leurs caractéristiques et les relations entre eux. Développé par Chen (1976).</p>
+                </div>
+                <h2>2.2 Éléments constitutifs du modèle EA</h2>
+                
+                <h3>2.2.1 Entités</h3>
+                <div class="definition-box">
+                    <h4>Définition</h4>
+                    <p>Une entité est un objet concret ou abstrait qui peut être reconnu distinctement et qui est caractérisée par son unicité.</p>
+                </div>
+                <ul>
+                    <li>Exemples: Etudiant, Enseignant, Livre, Produit</li>
+                    <li>Une occurrence = une valeur pour chaque propriété</li>
+                    <li><strong>Identifiant:</strong> propriété discriminante (soulignée)</li>
+                </ul>
+                <h3>2.2.2 Association</h3>
+                <div class="definition-box">
+                    <h4>Définition</h4>
+                    <p>Un lien sémantique entre une ou plusieurs entités. Peut être binaire, ternaire, ou réflexive.</p>
+                </div>
+                <h4>Dimension d'une association:</h4>
+                <ul>
+                    <li><strong>Binaire:</strong> 2 entités (ex: loue entre Etre Humain et Appartement)</li>
+                    <li><strong>Ternaire:</strong> 3 entités (ex: A_Vendu_A entre Vendeur, Produit, Acheteur)</li>
+                    <li><strong>Réflexive:</strong> même entité (ex: Est_Marié_A entre Personne et Personne)</li>
+                </ul>
+                <h4>Cardinalité:</h4>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Cardinalité</th>
+                            <th>Signification</th>
+                        </tr>
+                        <tr>
+                            <td>(0,1)</td>
+                            <td>Participe au moins 0 fois et au plus 1 fois</td>
+                        </tr>
+                        <tr>
+                            <td>(1,1)</td>
+                            <td>Participe exactement 1 fois</td>
+                        </tr>
+                        <tr>
+                            <td>(0,n)</td>
+                            <td>Peut ne pas participer ou participer plusieurs fois</td>
+                        </tr>
+                        <tr>
+                            <td>(1,n)</td>
+                            <td>Participe au moins 1 fois, voire plusieurs</td>
+                        </tr>
+                    </table>
+                </div>
+                <h3>2.2.3 Propriété (Attribut)</h3>
+                <div class="definition-box">
+                    <h4>Définition</h4>
+                    <p>Donnée élémentaire ou atomique qui caractérise une entité ou une association.</p>
+                </div>
+                <ul>
+                    <li>L'identifiant figure en 1ère position et est souligné</li>
+                    <li>L'identifiant d'une relation = concaténation des identifiants des entités participantes</li>
+                </ul>
+                <h2>2.3 Règles de bonne formalisation</h2>
+                <ol>
+                    <li>Existence d'un identifiant pour chaque entité</li>
+                    <li>Chaque propriété ne peut prendre qu'une seule valeur par occurrence</li>
+                    <li>Toutes les propriétés doivent être élémentaires (non décomposables)</li>
+                    <li>Toutes les propriétés (sauf identifiant) dépendent entièrement et directement de l'identifiant</li>
+                    <li>À chaque occurrence d'association correspond une occurrence de chaque entité</li>
+                    <li>Une propriété dans une association dépend de toutes les entités liées</li>
+                    <li>La concaténation des identifiants constitue l'identifiant implicite de l'association</li>
+                    <li>L'expression de la cardinalité est obligatoire pour chaque patte</li>
+                    <li>Cardinalité minimale: 0 ou 1; maximale: 1 ou n</li>
+                </ol>
+            </div>
+            <!-- Chapitre 3 -->
+            <div class="chapter" id="chap3">
+                <h1>Chapitre 3: Modèle Relationnel</h1>
+                
+                <h2>3.1 Introduction</h2>
+                <div class="definition-box">
+                    <h4>Modèle Relationnel</h4>
+                    <p>Proposé par Edgar Frank Codd en 1970. Stocke des données hétérogènes dans des tables, permettant d'établir des relations entre elles.</p>
+                </div>
+                <h2>3.2 Éléments de base</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Définition</th>
+                            <th>Exemple</th>
+                        </tr>
+                        <tr>
+                            <td>Attribut</td>
+                            <td>Identificateur décrivant une information</td>
+                            <td>Nom, Prénom, Age</td>
+                        </tr>
+                        <tr>
+                            <td>Domaine</td>
+                            <td>Ensemble des valeurs possibles</td>
+                            <td>Entier, Chaîne, Date</td>
+                        </tr>
+                        <tr>
+                            <td>Relation</td>
+                            <td>Tableau à 2 dimensions</td>
+                            <td>Table Etudiant</td>
+                        </tr>
+                        <tr>
+                            <td>Occurrence</td>
+                            <td>Ligne du tableau</td>
+                            <td>Un étudiant spécifique</td>
+                        </tr>
+                        <tr>
+                            <td>Clé primaire</td>
+                            <td>Identifie une occurrence</td>
+                            <td>N° étudiant (souligné)</td>
+                        </tr>
+                        <tr>
+                            <td>Clé étrangère</td>
+                            <td>Clé primaire d'une autre relation</td>
+                            <td>#N° classe</td>
+                        </tr>
+                    </table>
+                </div>
+                <h2>3.3 Règles de passage MCD → MLD</h2>
+                
+                <h3>Règle 1: Entité → Table</h3>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Entité: Article(numéro_article, nom_article, prix_unitaire)</p>
+                    <p>Table: articles(<u>numéro_article</u>, nom_article, prix_unitaire)</p>
+                </div>
+                <h3>Règle 2: Association 1:n → Clé étrangère côté 1</h3>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Fournisseur(1) --livre-- (n)Livraison</p>
+                    <p>Livraisons(<u>numéro_livraison</u>, date, <strong>#numéro_fournisseur</strong>, nom_livreur)</p>
+                </div>
+                <h3>Règle 3: Association 1:1 → Clé étrangère des deux côtés</h3>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Personne(1) --résider-- (1)Logement</p>
+                    <p>Personnes(<u>numéro_personnel</u>, nom, prénom, <strong>#numéro_appartement</strong>)</p>
+                    <p>Logements(<u>numéro_appartement</u>, adresse, <strong>#numéro_personnel</strong>)</p>
+                </div>
+                <h3>Règle 4: Association n:m → Table intermédiaire</h3>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Article(n) --concerne-- (m)Commande</p>
+                    <p>Lignes_commande(<strong>#numéro_commande, #numéro_article</strong>, quantité)</p>
+                </div>
+                <h2>3.4 Normalisation</h2>
+                
+                <h3>Dépendance Fonctionnelle (DF)</h3>
+                <div class="definition-box">
+                    <h4>Définition</h4>
+                    <p>X → Y: des valeurs identiques de X impliquent des valeurs identiques de Y.</p>
+                </div>
+                <h3>Formes Normales</h3>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Forme</th>
+                            <th>Condition</th>
+                            <th>Exemple</th>
+                        </tr>
+                        <tr>
+                            <td>1FN</td>
+                            <td>Tout attribut atomique</td>
+                            <td>Pas de valeurs multiples</td>
+                        </tr>
+                        <tr>
+                            <td>2FN</td>
+                            <td>1FN + dépendances élémentaires</td>
+                            <td>Pas de dépendance partielle</td>
+                        </tr>
+                        <tr>
+                            <td>3FN</td>
+                            <td>2FN + dépendances directes</td>
+                            <td>Pas de dépendance transitive</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple de normalisation:</h4>
+                    <p><strong>Non normalisé:</strong> COURS(CodeCours, Titre, NumProf, NomProf, DeptProf)</p>
+                    <p><strong>DF:</strong> CodeCours → Titre, NumProf; NumProf → NomProf, DeptProf</p>
+                    <p><strong>3FN:</strong></p>
+                    <ul>
+                        <li>COURS(<u>CodeCours</u>, Titre, <strong>#NumProf</strong>)</li>
+                        <li>PROFESSEUR(<u>NumProf</u>, NomProf, DeptProf)</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Chapitre 4 -->
+            <div class="chapter" id="chap4">
+                <h1>Chapitre 4: Algèbre Relationnelle</h1>
+                
+                <h2>1. Introduction</h2>
+                <div class="definition-box">
+                    <h4>Algèbre Relationnelle</h4>
+                    <p>Ensemble d'opérateurs qui créent une nouvelle relation temporaire à partir d'une ou deux relations existantes.</p>
+                </div>
+                <h3>Opérateurs de base:</h3>
+                <ul>
+                    <li>Sélection (σ)</li>
+                    <li>Projection (π)</li>
+                    <li>Union (∪)</li>
+                    <li>Différence (-)</li>
+                    <li>Produit cartésien (×)</li>
+                </ul>
+                <h3>Opérateurs déduits:</h3>
+                <ul>
+                    <li>Intersection (∩)</li>
+                    <li>Jointure naturelle (*)</li>
+                    <li>Thêta-jointure (*[p])</li>
+                    <li>Division (/)</li>
+                    <li>Renommer (α)</li>
+                </ul>
+                <h2>2. Les Opérateurs</h2>
+                
+                <h3>2.1 Projection (π)</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>π[Ai1, Ai2, ..., Aij] R</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Personne(nom, prénom, jour-nais, mois-nais, an-nais, sexe)</p>
+                    <p>NP := π[nom, prénom] Personne</p>
+                    <p>Résultat: noms et prénoms uniquement (sans doublons)</p>
+                </div>
+                <h3>2.2 Sélection (σ)</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>σ[p] R</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Femmes := σ[sexe = 'F'] Personne</p>
+                    <p>Résultat: uniquement les tuples où sexe = 'F'</p>
+                </div>
+                <h3>2.3 Expressions combinées</h3>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>H := π[nom, prénom] σ[sexe = 'M' ∧ an-nais < 75] Personne</p>
+                    <p>Noms et prénoms des hommes nés avant 1975</p>
+                </div>
+                <h3>2.4 Jointure naturelle (*)</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>R * S (où R et S ont au moins un attribut commun Y)</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Etudiant * Personne</p>
+                    <p>π[nom] (Personne * Etudiant * σ[nomC = "algo"] Obtenu)</p>
+                </div>
+                <h3>2.5 Thêta-jointure (*[p])</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>R *[p] T (relations sans attribut commun)</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Etudiant *[dateN = dateN2] Etudiant2</p>
+                    <p>Couples d'étudiants nés le même jour</p>
+                </div>
+                <h3>2.6 Union (∪), Différence (-), Intersection (∩)</h3>
+                <div class="definition-box">
+                    <h4>Condition:</h4>
+                    <p>Les deux relations doivent avoir le même schéma</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemples:</h4>
+                    <p>EnsBD ∪ EtudBD → Personnes liées au cours BD</p>
+                    <p>π[n°P] Personne - (EnsBD ∪ EtudBD) → Personnes sans lien avec BD</p>
+                    <p>(π[n°P] Enseignant) ∩ (π[n°P] Etudiant) → Assistants-doctorants</p>
+                </div>
+                <h3>2.7 Produit cartésien (×)</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>R × T (toutes les combinaisons possibles)</p>
+                </div>
+                <div class="tip-box">
+                    <h4>Attention!</h4>
+                    <p>Taille du résultat = card(R) × card(T)</p>
+                    <p>À utiliser avec précaution!</p>
+                </div>
+                <h3>2.8 Division (/)</h3>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>R / V (pour les requêtes "pour tout")</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>Étudiants ayant réussi tous les prérequis de "système":</p>
+                    <p>(π[nomC, n°E] Obtenu) / (α[nomCprérequis:nomC] ReqSyst)</p>
+                </div>
+                <h2>3. Calcul de Tuples</h2>
+                <div class="definition-box">
+                    <h4>Syntaxe:</h4>
+                    <p>{x.A, y.B, ... / fx, y, ...}</p>
+                    <p>où fx,y,... est une formule valide</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>e ∈ Etudiant</p>
+                    <p>{e.nom, e.prénom / e.année_de_naissance > 1982}</p>
+                </div>
+                <h2>4. Langage QUEL</h2>
+                <div class="code-box">
+RANGE OF nomvariable IS nomrelation
+RETRIEVE [INTO nomrelation] ([nouveaunom=] nomvariable.nomattribut, ...)
+[WHERE formule]
+                </div>
+                <div class="example-box">
+                    <h4>Exemple:</h4>
+                    <p>RANGE OF e IS Etudiant</p>
+                    <p>RANGE OF i IS Inscription</p>
+                    <p>RETRIEVE e.nom WHERE e.noétudiant = i.noétudiant AND i.note1 = 10</p>
+                </div>
+                <h2>5. QBE (Query By Example)</h2>
+                <div class="definition-box">
+                    <h4>Commandes:</h4>
+                    <p>P. (Print) - Affichage</p>
+                    <p>I. (Insert) - Insertion</p>
+                    <p>U. (Update) - Modification</p>
+                    <p>D. (Delete) - Suppression</p>
+                </div>
+                <div class="example-box">
+                    <h4>Exemple d'interrogation:</h4>
+                    <p>Etudiant | nom | prénom | année | noétudiant</p>
+                    <p>         | P.  | P.    | >1969 |</p>
+                </div>
+                <h2>6. Propriétés des opérateurs</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Propriété</th>
+                            <th>Opérateurs concernés</th>
+                        </tr>
+                        <tr>
+                            <td>Commutativité</td>
+                            <td>∪, ∩, *, *[p], ×</td>
+                        </tr>
+                        <tr>
+                            <td>Associativité</td>
+                            <td>∪, ∩, *, *[p], ×</td>
+                        </tr>
+                        <tr>
+                            <td>Cascades de projections</td>
+                            <td>π[...](π[...]R) = π[...]R</td>
+                        </tr>
+                        <tr>
+                            <td>Cascades de sélections</td>
+                            <td>σ[p1](σ[p2]R) = σ[p1∧p2]R</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <!-- QCM Section -->
+            <div class="qcm-section" id="qcm">
+                <div class="qcm-header">
+                    <h1>📝 QCM - 50 Questions</h1>
+                    <p>Testez vos connaissances sur les 4 chapitres du cours</p>
+                </div>
+                <div class="qcm-info">
+                    <div class="qcm-info-item">
+                        <span id="question-counter">1/50</span>
+                        <label>Question</label>
+                    </div>
+                    <div class="qcm-info-item">
+                        <span id="timer">30</span>
+                        <label>Secondes</label>
+                    </div>
+                    <div class="qcm-info-item">
+                        <span id="score">0</span>
+                        <label>Points</label>
+                    </div>
+                    <div class="qcm-info-item">
+                        <span id="correct-count">0</span>
+                        <label>Correctes</label>
+                    </div>
+                </div>
+                <div class="timer-bar" id="timer-bar"></div>
+                <div class="question-card" id="question-container">
+                    <!-- Questions will be loaded here -->
+                </div>
+                <div class="qcm-buttons">
+                    <button class="btn btn-secondary" id="prev-btn" onclick="previousQuestion()" disabled>← Précédent</button>
+                    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Suivant →</button>
+                    <button class="btn btn-primary" id="submit-btn" onclick="submitQuiz()" style="display:none;">Terminer</button>
+                </div>
+                <div id="result-container" style="display:none;">
+                    <div class="result-card">
+                        <h2>Résultat Final</h2>
+                        <div class="score" id="final-score">0/50</div>
+                        <div class="feedback" id="final-feedback"></div>
+                    </div>
+                    <div class="correction-section" id="correction-section">
+                        <h3>Corrections Détaillées</h3>
+                        <div id="corrections-list"></div>
+                    </div>
+                    <div class="qcm-buttons">
+                        <button class="btn btn-primary" onclick="restartQuiz()">Recommencer le QCM</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Exercises Section -->
+            <div class="chapter" id="exercises">
+                <h1>✏️ Exercices Pratiques</h1>
+                
+                <h2>Exercice 1: Gestion d'une Bibliothèque</h2>
+                <div class="example-box">
+                    <h4>Énoncé:</h4>
+                    <p>Une bibliothèque souhaite informatiser sa gestion:</p>
+                    <ul>
+                        <li>Un livre: ISBN, titre, auteur, année, exemplaires</li>
+                        <li>Un adhérent: numéro, nom, prénom, adresse, téléphone</li>
+                        <li>Emprunt: date emprunt, date retour prévue, date retour effective</li>
+                        <li>Catégorie: code, libellé</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4>Travail demandé:</h4>
+                    <ol>
+                        <li>Concevoir le MCD</li>
+                        <li>Transformer en MLD</li>
+                        <li>Vérifier la 3FN</li>
+                    </ol>
+                </div>
+                <h2>Exercice 2: Gestion Scolaire</h2>
+                <div class="example-box">
+                    <h4>Énoncé:</h4>
+                    <p>Un établissement scolaire gère les inscriptions:</p>
+                    <ul>
+                        <li>Élève: matricule, nom, prénom, date naissance</li>
+                        <li>Classe: code, niveau, section</li>
+                        <li>Enseignant: numéro, nom, prénom, spécialité</li>
+                        <li>Relations: inscription, enseignement, professeur principal</li>
+                    </ul>
+                </div>
+                <h2>Exercice 3: Agence Immobilière</h2>
+                <div class="example-box">
+                    <h4>Énoncé:</h4>
+                    <p>Une agence immobilière gère ses biens et transactions:</p>
+                    <ul>
+                        <li>Bien: référence, adresse, type, surface, pièces, prix</li>
+                        <li>Propriétaire: numéro, nom, prénom, téléphone</li>
+                        <li>Client: numéro, nom, prénom, téléphone, email</li>
+                        <li>Agent: matricule, nom, prénom, secteur</li>
+                        <li>Transaction: date vente, prix vente, commission 5%</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Exam Tips -->
+            <div class="chapter" id="exam-tips">
+                <h1>💡 Conseils pour l'Examen</h1>
+                
+                <div class="tip-box">
+                    <h4>📋 Avant de commencer:</h4>
+                    <ul>
+                        <li>Lisez attentivement toutes les questions</li>
+                        <li>Identifiez les entités et associations dans les énoncés</li>
+                        <li>Notez les cardinalités sur un brouillon</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4>🎯 Pour le MCD:</h4>
+                    <ul>
+                        <li>Chaque entité doit avoir un identifiant souligné</li>
+                        <li>Les cardinalités doivent être justifiées</li>
+                        <li>Les attributs d'association dépendent de toutes les entités</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4>🔄 Pour le MLD:</h4>
+                    <ul>
+                        <li>Entité → Table (identifiant = clé primaire)</li>
+                        <li>1:n → Clé étrangère côté 1</li>
+                        <li>1:1 → Clé étrangère des deux côtés (unique)</li>
+                        <li>n:m → Table intermédiaire</li>
+                        <li>Clés étrangères précédées de #</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4>✨ Pour la Normalisation:</h4>
+                    <ul>
+                        <li>1FN: attributs atomiques</li>
+                        <li>2FN: pas de dépendance partielle</li>
+                        <li>3FN: pas de dépendance transitive</li>
+                        <li>Identifier les DF avant de décomposer</li>
+                    </ul>
+                </div>
+                <div class="tip-box">
+                    <h4>⚡ Pour l'Algèbre Relationnelle:</h4>
+                    <ul>
+                        <li>Identifier les relations nécessaires</li>
+                        <li>Faire les sélections le plus tôt possible</li>
+                        <li>Utiliser les jointures pour relier les relations</li>
+                        <li>Projeter en dernier les attributs demandés</li>
+                    </ul>
+                </div>
+                <div class="definition-box">
+                    <h4>⏱️ Gestion du temps (3 heures):</h4>
+                    <ul>
+                        <li>Section A (Questions générales): 45 minutes</li>
+                        <li>Section B (Applications): 75 minutes</li>
+                        <li>Section C (Synthèse): 60 minutes</li>
+                        <li>Relecture: 30 minutes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // QCM Questions Database
+        const questions = [
+            // Chapitre 1: Généralités (10 questions)
+            {
+                question: "Qu'est-ce qu'une base de données ?",
+                options: [
+                    "Un fichier Excel contenant des données",
+                    "Un recueil d'informations structurées avec minimum de redondance",
+                    "Un logiciel de traitement de texte",
+                    "Un serveur web"
+                ],
+                correct: 1,
+                explanation: "Une base de données est un recueil d'informations liées à un sujet donné, stockées de façon structurée avec le moins de redondance possible."
+            },
+            {
+                question: "Quel acronyme désigne un Système de Gestion de Base de Données ?",
+                options: [
+                    "SGBD",
+                    "BDMS",
+                    "DBMS",
+                    "SGBD et DBMS"
+                ],
+                correct: 3,
+                explanation: "SGBD (français) et DBMS (Database Management System en anglais) désignent la même chose."
+            },
+            {
+                question: "Combien de niveaux l'architecture ANSI/SPARC comporte-t-elle ?",
+                options: [
+                    "2 niveaux",
+                    "3 niveaux",
+                    "4 niveaux",
+                    "5 niveaux"
+                ],
+                correct: 1,
+                explanation: "L'architecture ANSI/SPARC comprend 3 niveaux: Schéma Externe, Schéma Conceptuel et Schéma Interne."
+            },
+            {
+                question: "Quel niveau ANSI/SPARC représente la vue des données pour les utilisateurs ?",
+                options: [
+                    "Schéma Interne",
+                    "Schéma Conceptuel",
+                    "Schéma Externe",
+                    "Schéma Physique"
+                ],
+                correct: 2,
+                explanation: "Le Schéma Externe (SE) représente les vues des données destinées aux différents utilisateurs."
+            },
+            {
+                question: "Quelle caractéristique d'un SGBD permet de modifier le niveau physique sans affecter le niveau conceptuel ?",
+                options: [
+                    "Indépendance logique",
+                    "Indépendance physique",
+                    "Manipulabilité",
+                    "Cohérence"
+                ],
+                correct: 1,
+                explanation: "L'indépendance physique permet de modifier le niveau physique sans affecter le niveau conceptuel."
+            },
+            {
+                question: "Dans un SGBD relationnel, comment sont stockées les données ?",
+                options: [
+                    "Sous forme d'arbres",
+                    "Sous forme de graphes",
+                    "Dans des tables (lignes et colonnes)",
+                    "Sous forme d'objets"
+                ],
+                correct: 2,
+                explanation: "Dans un SGBD relationnel, les données sont stockées dans des tables organisées en lignes et colonnes."
+            },
+            {
+                question: "Qui est chargé des sauvegardes et de la reprise après pannes ?",
+                options: [
+                    "Le programmeur",
+                    "L'utilisateur final",
+                    "L'administrateur",
+                    "Le développeur"
+                ],
+                correct: 2,
+                explanation: "L'administrateur est responsable des sauvegardes et des procédures de reprise après pannes."
+            },
+            {
+                question: "Quel type de SGBD représente les données sous forme d'arbre ?",
+                options: [
+                    "SGBD relationnel",
+                    "SGBD hiérarchique",
+                    "SGBD réseau",
+                    "SGBD objet"
+                ],
+                correct: 1,
+                explanation: "Le SGBD hiérarchique représente les données sous forme d'arbre avec des pointeurs."
+            },
+            {
+                question: "Que signifie la non-redondance des données ?",
+                options: [
+                    "Les données sont dupliquées pour la sécurité",
+                    "Chaque donnée n'est présente qu'une seule fois",
+                    "Les données sont compressées",
+                    "Les données sont cryptées"
+                ],
+                correct: 1,
+                explanation: "La non-redondance signifie que chaque donnée ne doit être présente qu'une seule fois pour éviter les problèmes de mise à jour."
+            },
+            {
+                question: "Quel est l'avantage majeur de l'utilisation de bases de données ?",
+                options: [
+                    "Stockage local uniquement",
+                    "Accès par plusieurs utilisateurs simultanément",
+                    "Pas de sécurité nécessaire",
+                    "Données non structurées"
+                ],
+                correct: 1,
+                explanation: "L'avantage majeur est la possibilité d'accès simultané par plusieurs utilisateurs."
+            },
+            
+            // Chapitre 2: Modèle E/A (10 questions)
+            {
+                question: "Que représente une entité dans le modèle E/A ?",
+                options: [
+                    "Une relation entre deux objets",
+                    "Un objet concret ou abstrait avec une existence propre",
+                    "Une propriété d'un objet",
+                    "Une table de la base de données"
+                ],
+                correct: 1,
+                explanation: "Une entité est un objet concret ou abstrait du monde réel, pourvu d'une existence propre."
+            },
+            {
+                question: "Comment est représenté l'identifiant d'une entité ?",
+                options: [
+                    "En gras",
+                    "En italique",
+                    "Souligné",
+                    "Entre parenthèses"
+                ],
+                correct: 2,
+                explanation: "L'identifiant d'une entité est souligné pour le distinguer des autres propriétés."
+            },
+            {
+                question: "Quelle cardinalité signifie 'au moins 1 fois, voire plusieurs' ?",
+                options: [
+                    "(0,1)",
+                    "(1,1)",
+                    "(0,n)",
+                    "(1,n)"
+                ],
+                correct: 3,
+                explanation: "La cardinalité (1,n) signifie qu'une occurrence participe au moins 1 fois, voire plusieurs fois."
+            },
+            {
+                question: "Une association binaire relie combien d'entités ?",
+                options: [
+                    "1 entité",
+                    "2 entités",
+                    "3 entités",
+                    "Plusieurs entités"
+                ],
+                correct: 1,
+                explanation: "Une association binaire relie exactement 2 entités."
+            },
+            {
+                question: "Quelle est la cardinalité minimale possible ?",
+                options: [
+                    "0 ou 1",
+                    "1 ou 2",
+                    "0 ou n",
+                    "1 ou n"
+                ],
+                correct: 0,
+                explanation: "La cardinalité minimale est toujours 0 ou 1."
+            },
+            {
+                question: "Que signifie une association réflexive ?",
+                options: [
+                    "Elle relie deux entités différentes",
+                    "Elle relie une entité à elle-même",
+                    "Elle n'a pas de cardinalité",
+                    "Elle est obligatoire"
+                ],
+                correct: 1,
+                explanation: "Une association réflexive relie une entité à elle-même (ex: Est_Marié_A entre Personne et Personne)."
+            },
+            {
+                question: "L'identifiant d'une association est constitué de :",
+                options: [
+                    "Un nouvel attribut créé",
+                    "La concaténation des identifiants des entités participantes",
+                    "L'identifiant de la première entité",
+                    "L'identifiant de la dernière entité"
+                ],
+                correct: 1,
+                explanation: "L'identifiant d'une association est la concaténation des identifiants des entités participantes."
+            },
+            {
+                question: "Quelle règle impose que chaque propriété soit élémentaire ?",
+                options: [
+                    "Règle 1",
+                    "Règle 2",
+                    "Règle 3",
+                    "Règle 4"
+                ],
+                correct: 2,
+                explanation: "La règle 3 impose que toutes les propriétés soient élémentaires (non décomposables)."
+            },
+            {
+                question: "Une propriété peut être placée dans une association si :",
+                options: [
+                    "Elle dépend d'une seule entité",
+                    "Elle dépend de toutes les entités liées",
+                    "Elle est optionnelle",
+                    "Elle est l'identifiant"
+                ],
+                correct: 1,
+                explanation: "Une propriété peut être placée dans une association uniquement si elle dépend de toutes les entités liées."
+            },
+            {
+                question: "Quelle cardinalité maximale est possible ?",
+                options: [
+                    "1 ou n",
+                    "0 ou 1",
+                    "1 ou 2",
+                    "n ou m"
+                ],
+                correct: 0,
+                explanation: "La cardinalité maximale est toujours 1 ou n."
+            },
+            
+            // Chapitre 3: Modèle Relationnel (15 questions)
+            {
+                question: "Qui est le père des bases de données relationnelles ?",
+                options: [
+                    "Charles Bachman",
+                    "Edgar Frank Codd",
+                    "Peter Chen",
+                    "Bill Gates"
+                ],
+                correct: 1,
+                explanation: "Edgar Frank Codd a publié l'article fondateur sur les bases de données relationnelles en 1970."
+            },
+            {
+                question: "Dans le modèle relationnel, une entité devient :",
+                options: [
+                    "Une colonne",
+                    "Une table",
+                    "Une ligne",
+                    "Une vue"
+                ],
+                correct: 1,
+                explanation: "Dans le modèle relationnel, chaque entité devient une table."
+            },
+            {
+                question: "Comment sont représentées les clés étrangères ?",
+                options: [
+                    "Soulignées",
+                    "Précédées de #",
+                    "En gras",
+                    "Entre parenthèses"
+                ],
+                correct: 1,
+                explanation: "Les clés étrangères sont précédées du symbole # dans le schéma relationnel."
+            },
+            {
+                question: "Pour une association 1:n, où place-t-on la clé étrangère ?",
+                options: [
+                    "Côté n",
+                    "Côté 1",
+                    "Dans les deux tables",
+                    "Dans une table intermédiaire"
+                ],
+                correct: 1,
+                explanation: "Pour une association 1:n, la clé étrangère est placée dans la table côté 1 (côté 0,1 ou 1,1)."
+            },
+            {
+                question: "Une association n:m est traduite par :",
+                options: [
+                    "Une clé étrangère",
+                    "Une table intermédiaire",
+                    "Deux clés étrangères",
+                    "Une vue"
+                ],
+                correct: 1,
+                explanation: "Une association n:m est traduite par une table intermédiaire dont la clé primaire est composée des clés étrangères."
+            },
+            {
+                question: "Qu'est-ce qu'une dépendance fonctionnelle X → Y ?",
+                options: [
+                    "X et Y sont indépendants",
+                    "Des valeurs identiques de X impliquent des valeurs identiques de Y",
+                    "Y détermine X",
+                    "X et Y sont égaux"
+                ],
+                correct: 1,
+                explanation: "X → Y signifie que des valeurs identiques de X impliquent des valeurs identiques de Y."
+            },
+            {
+                question: "Une relation est en 1FN si :",
+                options: [
+                    "Elle n'a pas de clé étrangère",
+                    "Tout attribut contient une valeur atomique",
+                    "Elle est normalisée",
+                    "Elle a une seule clé"
+                ],
+                correct: 1,
+                explanation: "Une relation est en 1FN si tout attribut contient une valeur atomique (non multiple, non composée)."
+            },
+            {
+                question: "Une relation est en 2FN si :",
+                options: [
+                    "Elle est en 1FN",
+                    "Elle est en 1FN et toutes les dépendances sont élémentaires",
+                    "Elle est en 3FN",
+                    "Elle n'a pas de dépendances"
+                ],
+                correct: 1,
+                explanation: "Une relation est en 2FN si elle est en 1FN et si tout attribut non-clé ne dépend pas d'une partie de la clé."
+            },
+            {
+                question: "Une relation est en 3FN si :",
+                options: [
+                    "Elle est en 2FN",
+                    "Elle est en 2FN et il n'y a pas de dépendance transitive",
+                    "Elle est en 1FN",
+                    "Elle a une clé composite"
+                ],
+                correct: 1,
+                explanation: "Une relation est en 3FN si elle est en 2FN et si tout attribut non-clé ne dépend pas d'un autre attribut non-clé."
+            },
+            {
+                question: "Quelle est la clé primaire d'une table intermédiaire n:m ?",
+                options: [
+                    "Une seule clé étrangère",
+                    "La concaténation des clés étrangères",
+                    "Un nouvel attribut",
+                    "La première clé étrangère"
+                ],
+                correct: 1,
+                explanation: "La clé primaire d'une table intermédiaire n:m est la concaténation des clés étrangères des deux tables."
+            },
+            {
+                question: "Pour une association 1:1, comment gère-t-on les clés étrangères ?",
+                options: [
+                    "Une seule clé étrangère",
+                    "Deux clés étrangères avec contrainte d'unicité",
+                    "Pas de clé étrangère",
+                    "Une table intermédiaire"
+                ],
+                correct: 1,
+                explanation: "Pour une association 1:1, on ajoute une clé étrangère dans chaque table avec une contrainte d'unicité."
+            },
+            {
+                question: "Qu'est-ce qu'une occurrence dans une relation ?",
+                options: [
+                    "Une colonne",
+                    "Une ligne",
+                    "Une table",
+                    "Une clé"
+                ],
+                correct: 1,
+                explanation: "Une occurrence (ou tuple) est une ligne du tableau qui représente la relation."
+            },
+            {
+                question: "Quelle dépendance viole la 3FN ?",
+                options: [
+                    "Dépendance fonctionnelle",
+                    "Dépendance partielle",
+                    "Dépendance transitive",
+                    "Dépendance directe"
+                ],
+                correct: 2,
+                explanation: "La dépendance transitive viole la 3FN car un attribut non-clé dépend d'un autre attribut non-clé."
+            },
+            {
+                question: "Une relation avec une clé primaire à un seul attribut est automatiquement en :",
+                options: [
+                    "1FN",
+                    "2FN",
+                    "3FN",
+                    "BCNF"
+                ],
+                correct: 1,
+                explanation: "Une relation avec une clé primaire à un seul attribut est forcément en 2FN (pas de dépendance partielle possible)."
+            },
+            {
+                question: "Quelle est la cardinalité d'une relation ?",
+                options: [
+                    "Son nombre de colonnes",
+                    "Son nombre de lignes",
+                    "Son nombre de clés",
+                    "Son nombre de tables"
+                ],
+                correct: 1,
+                explanation: "La cardinalité d'une relation est son nombre d'occurrences (lignes)."
+            },
+            
+            // Chapitre 4: Algèbre Relationnelle (15 questions)
+            {
+                question: "Combien d'opérateurs de base l'algèbre relationnelle comprend-elle ?",
+                options: [
+                    "3 opérateurs",
+                    "5 opérateurs",
+                    "7 opérateurs",
+                    "10 opérateurs"
+                ],
+                correct: 1,
+                explanation: "L'algèbre relationnelle comprend 5 opérateurs de base: sélection, projection, union, différence et produit."
+            },
+            {
+                question: "Quel symbole représente la projection ?",
+                options: [
+                    "σ (sigma)",
+                    "π (pi)",
+                    "∪ (union)",
+                    "× (produit)"
+                ],
+                correct: 1,
+                explanation: "Le symbole π (pi) représente la projection qui extrait certaines colonnes."
+            },
+            {
+                question: "Quel symbole représente la sélection ?",
+                options: [
+                    "σ (sigma)",
+                    "π (pi)",
+                    "∪ (union)",
+                    "× (produit)"
+                ],
+                correct: 0,
+                explanation: "Le symbole σ (sigma) représente la sélection qui extrait certaines lignes selon un prédicat."
+            },
+            {
+                question: "La projection élimine :",
+                options: [
+                    "Les lignes",
+                    "Les colonnes",
+                    "Les doublons de tuples",
+                    "Les colonnes et les doublons de tuples"
+                ],
+                correct: 3,
+                explanation: "La projection élimine les colonnes non demandées et supprime automatiquement les doublons."
+            },
+            {
+                question: "La sélection conserve :",
+                options: [
+                    "Toutes les colonnes",
+                    "Seules les colonnes demandées",
+                    "Toutes les lignes",
+                    "Aucune colonne"
+                ],
+                correct: 0,
+                explanation: "La sélection conserve toutes les colonnes du schéma original, mais filtre les lignes selon un prédicat."
+            },
+            {
+                question: "Quelle opération combine deux relations avec le même schéma en supprimant les doublons ?",
+                options: [
+                    "Différence",
+                    "Union",
+                    "Intersection",
+                    "Produit"
+                ],
+                correct: 1,
+                explanation: "L'union (∪) combine les tuples de deux relations de même schéma en éliminant les doublons."
+            },
+            {
+                question: "La jointure naturelle se note :",
+                options: [
+                    "×",
+                    "* [p]",
+                    "*",
+                    "/ "
+                ],
+                correct: 2,
+                explanation: "La jointure naturelle se note * et joint deux relations sur leurs attributs communs."
+            },
+            {
+                question: "La thêta-jointure est utilisée quand :",
+                options: [
+                    "Les relations ont des attributs communs",
+                    "Les relations n'ont aucun attribut commun",
+                    "On veut diviser",
+                    "On veut projeter"
+                ],
+                correct: 1,
+                explanation: "La thêta-jointure (*[p]) est utilisée quand les relations n'ont aucun attribut commun mais doivent être jointes selon un prédicat."
+            },
+            {
+                question: "Le produit cartésien de R et T donne :",
+                options: [
+                    "card(R) + card(T) tuples",
+                    "card(R) × card(T) tuples",
+                    "card(R) - card(T) tuples",
+                    "card(R) / card(T) tuples"
+                ],
+                correct: 1,
+                explanation: "Le produit cartésien donne toutes les combinaisons possibles: card(R) × card(T) tuples."
+            },
+            {
+                question: "La division R/V est utilisée pour les requêtes de type :",
+                options: [
+                    "'Il existe'",
+                    "'Pour tout'",
+                    "'Union'",
+                    "'Sélection'"
+                ],
+                correct: 1,
+                explanation: "La division est utilisée pour les requêtes 'pour tout' (ex: étudiants ayant réussi tous les prérequis)."
+            },
+            {
+                question: "Quelle propriété est vraie pour l'union ?",
+                options: [
+                    "Commutative seulement",
+                    "Associative seulement",
+                    "Commutative et associative",
+                    "Ni commutative ni associative"
+                ],
+                correct: 2,
+                explanation: "L'union est à la fois commutative (R ∪ S = S ∪ R) et associative ((R ∪ S) ∪ T = R ∪ (S ∪ T))."
+            },
+            {
+                question: "Quelle opération n'est NI commutative NI associative ?",
+                options: [
+                    "Union",
+                    "Intersection",
+                    "Différence",
+                    "Produit"
+                ],
+                correct: 2,
+                explanation: "La différence n'est ni commutative (R - S ≠ S - R) ni associative."
+            },
+            {
+                question: "Pour optimiser une requête, quand faut-il faire les sélections ?",
+                options: [
+                    "En dernier",
+                    "Le plus tôt possible",
+                    "Au milieu",
+                    "Après les jointures"
+                ],
+                correct: 1,
+                explanation: "Les sélections doivent être faites le plus tôt possible pour réduire le nombre de tuples avant les jointures."
+            },
+            {
+                question: "La complexité d'une jointure R * S est :",
+                options: [
+                    "O(card(R))",
+                    "O(card(S))",
+                    "O(card(R) × card(S))",
+                    "O(1)"
+                ],
+                correct: 2,
+                explanation: "La complexité d'une jointure est O(card(R) × card(S)) dans le pire cas."
+            },
+            {
+                question: "QUEL est un langage basé sur :",
+                options: [
+                    "L'algèbre relationnelle",
+                    "Le calcul de tuples",
+                    "Le calcul de domaines",
+                    "QBE"
+                ],
+                correct: 1,
+                explanation: "QUEL (pour INGRES) est un langage basé sur le calcul de tuples."
+            }
+        ];
+        // QCM State
+        let currentQuestion = 0;
+        let score = 0;
+        let correctCount = 0;
+        let userAnswers = new Array(50).fill(null);
+        let timePerQuestion = 30;
+        let timer;
+        let remainingTime;
+        let quizCompleted = false;
+        // Initialize QCM
+        function initQCM() {
+            loadQuestion(currentQuestion);
+            updateInfo();
+        }
+        // Load question
+        function loadQuestion(index) {
+            if (index >= questions.length || index < 0) return;
+            
+            currentQuestion = index;
+            remainingTime = timePerQuestion;
+            
+            const question = questions[index];
+            const container = document.getElementById('question-container');
+            
+            container.innerHTML = `
+                <div class="question-number">Question ${index + 1}/${questions.length}</div>
+                <div class="question-text">${question.question}</div>
+                <ul class="options">
+                    ${question.options.map((option, i) => `
+                        <li onclick="selectAnswer(${i})" id="option-${i}">
+                            ${String.fromCharCode(65 + i)}. ${option}
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            
+            // Restore previous answer if exists
+            if (userAnswers[index] !== null) {
+                document.getElementById(`option-${userAnswers[index]}`).classList.add('selected');
+            }
+            
+            // Update buttons
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('next-btn').style.display = index === questions.length - 1 ? 'none' : 'inline-block';
+            document.getElementById('submit-btn').style.display = index === questions.length - 1 ? 'inline-block' : 'none';
+            
+            // Start timer
+            startTimer();
+        }
+        // Start timer
+        function startTimer() {
+            clearInterval(timer);
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                remainingTime--;
+                updateTimerDisplay();
+                
+                if (remainingTime <= 0) {
+                    clearInterval(timer);
+                    if (userAnswers[currentQuestion] === null) {
+                        // Time's up, move to next
+                        if (currentQuestion < questions.length - 1) {
+                            nextQuestion();
+                        } else {
+                            submitQuiz();
+                        }
+                    }
+                }
+            }, 1000);
+        }
+        // Update timer display
+        function updateTimerDisplay() {
+            const timerText = document.getElementById('timer');
+            const timerBar = document.getElementById('timer-bar');
+            
+            timerText.textContent = remainingTime;
+            timerBar.style.width = `${(remainingTime / timePerQuestion) * 100}%`;
+            
+            if (remainingTime <= 10) {
+                timerText.classList.add('warning');
+            } else {
+                timerText.classList.remove('warning');
+            }
+        }
+        // Select answer
+        function selectAnswer(optionIndex) {
+            if (quizCompleted) return;
+            
+            userAnswers[currentQuestion] = optionIndex;
+            
+            // Update UI
+            document.querySelectorAll('.options li').forEach(li => li.classList.remove('selected'));
+            document.getElementById(`option-${optionIndex}`).classList.add('selected');
+            
+            // Check if correct (for immediate feedback during quiz)
+            if (optionIndex === questions[currentQuestion].correct) {
+                document.getElementById(`option-${optionIndex}`).classList.add('correct');
+            }
+        }
+        // Next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            }
+        }
+        // Previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        }
+        // Update info display
+        function updateInfo() {
+            document.getElementById('question-counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+            document.getElementById('score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+        }
+        // Submit quiz
+        function submitQuiz() {
+            if (quizCompleted) return;
+            
+            clearInterval(timer);
+            quizCompleted = true;
+            
+            // Calculate score
+            score = 0;
+            correctCount = 0;
+            
+            questions.forEach((q, i) => {
+                if (userAnswers[i] === q.correct) {
+                    score++;
+                    correctCount++;
+                }
+            });
+            
+            // Show results
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('prev-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('submit-btn').style.display = 'none';
+            document.getElementById('timer-bar').style.display = 'none';
+            document.getElementById('timer').parentElement.style.display = 'none';
+            
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+            document.getElementById('score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            
+            // Feedback message
+            const percentage = (score / questions.length) * 100;
+            let feedback = '';
+            if (percentage >= 90) {
+                feedback = '🎉 Excellent ! Vous maîtrisez parfaitement le cours !';
+            } else if (percentage >= 75) {
+                feedback = '👍 Très bien ! Vous avez de solides connaissances.';
+            } else if (percentage >= 60) {
+                feedback = '✅ Bien ! Continuez à réviser pour améliorer.';
+            } else if (percentage >= 50) {
+                feedback = '⚠️ Passable. Il faut renforcer certaines notions.';
+            } else {
+                feedback = '📚 À revoir. Relisez le cours et réessayez.';
+            }
+            document.getElementById('final-feedback').textContent = feedback;
+            
+            // Generate corrections
+            generateCorrections();
+        }
+        // Generate corrections
+        function generateCorrections() {
+            const correctionsList = document.getElementById('corrections-list');
+            correctionsList.innerHTML = '';
+            
+            questions.forEach((q, i) => {
+                const isCorrect = userAnswers[i] === q.correct;
+                const correctionItem = document.createElement('div');
+                correctionItem.className = 'question-card';
+                correctionItem.style.borderLeft = isCorrect ? '4px solid #51cf66' : '4px solid #ff6b6b';
+                
+                correctionItem.innerHTML = `
+                    <div class="question-number">${isCorrect ? '✓' : '✗'} Question ${i + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="explanation">
+                        <strong>Votre réponse:</strong> ${userAnswers[i] !== null ? q.options[userAnswers[i]] : 'Non répondu'}<br>
+                        <strong>Réponse correcte:</strong> ${q.options[q.correct]}<br>
+                        <strong>Explication:</strong> ${q.explanation}
+                    </div>
+                `;
+                
+                correctionsList.appendChild(correctionItem);
+            });
+        }
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            correctCount = 0;
+            userAnswers = new Array(50).fill(null);
+            quizCompleted = false;
+            
+            document.getElementById('question-container').style.display = 'block';
+            document.getElementById('prev-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            document.getElementById('submit-btn').style.display = 'none';
+            document.getElementById('timer-bar').style.display = 'block';
+            document.getElementById('timer').parentElement.style.display = 'block';
+            document.getElementById('result-container').style.display = 'none';
+            
+            loadQuestion(0);
+            updateInfo();
+        }
+        // Initialize on page load
+        window.onload = function() {
+            initQCM();
+            
+            // Active navigation
+            const sections = document.querySelectorAll('section, .chapter, .qcm-section');
+            const navLinks = document.querySelectorAll('.sidebar nav a');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
